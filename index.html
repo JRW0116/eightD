@@ -60,6 +60,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     </aside>
 
     <main class="content">
+<section class="panel" id="cloud-panel" aria-label="Cloud records"><h2>Saved 8D reports</h2><p>Use this tool without signing in. Sign in to save or load private 8D reports.</p><p id="cloud-status" role="status"></p>
+<form id="cloud-login"><label>Email <input id="cloud-email" type="email" autocomplete="username" required></label><label>Password <input id="cloud-password" type="password" autocomplete="current-password" required></label><button type="submit">Sign in</button></form>
+<form id="cloud-invite" hidden><label>Choose a password <input id="cloud-invite-password" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit">Accept invitation</button></form>
+<form id="cloud-recovery" hidden><label>New password <input id="cloud-new-password" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit">Set password</button></form>
+<div id="cloud-signed-in" hidden><p id="cloud-user"></p><button id="cloud-save" type="button">Save report</button> <button id="cloud-logout" type="button">Sign out</button><div id="cloud-records"></div></div></section>
       <form id="reportForm">
         <section class="hero-card">
           <div>
@@ -448,7 +453,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <button type="button" class="row-remove" aria-label="Remove row">Remove</button>
   </template>
 
-  <script src="script.js"></script>
-  <script src="./completion-mailer.js" data-tool-name="8D"></script>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="cloud.js"></script>
+
 </body>
 </html>
