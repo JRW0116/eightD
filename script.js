@@ -281,3 +281,6 @@ importFile.addEventListener("change", (event) => {
 });
 
 loadFromBrowser();
+
+
+window.cloudWorkspace={read(){return collectFormData()},load(saved){populateForm(saved);saveToBrowser(false)}};
