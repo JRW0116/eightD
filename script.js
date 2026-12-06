@@ -169,27 +169,14 @@ function populateForm(data) {
 
 function saveToBrowser(showMessage = true) {
   const payload = collectFormData();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  window.dispatchEvent(new CustomEvent("worksheet-change"));
   updateHero();
   if (showMessage) {
-    setStatus(`Saved locally at ${new Date().toLocaleString()}`);
+    setStatus(`Recording response at ${new Date().toLocaleString()}`);
   }
 }
 
-function loadFromBrowser() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      populateForm(JSON.parse(saved));
-      setStatus("Loaded saved draft from this browser");
-      return;
-    } catch {
-      setStatus("Saved draft could not be loaded");
-    }
-  }
-
-  Object.keys(tableConfigs).forEach((tableKey) => setTableData(tableKey));
-}
+function loadFromBrowser() { Object.keys(tableConfigs).forEach((tableKey) => setTableData(tableKey)); }
 
 function exportJson() {
   const payload = collectFormData();
@@ -223,7 +210,7 @@ function importJson(file) {
 }
 
 function clearForm() {
-  localStorage.removeItem(STORAGE_KEY);
+  window.dispatchEvent(new CustomEvent("worksheet-new"));
   form.reset();
   Object.keys(tableConfigs).forEach((tableKey) => setTableData(tableKey));
   updateHero();
@@ -235,11 +222,12 @@ function setStatus(message) {
 }
 
 function scheduleAutoSave() {
+  window.dispatchEvent(new CustomEvent("worksheet-change"));
   updateHero();
   window.clearTimeout(autoSaveTimer);
   autoSaveTimer = window.setTimeout(() => {
     saveToBrowser(false);
-    setStatus(`Auto-saved at ${new Date().toLocaleTimeString()}`);
+    setStatus(`Recording response at ${new Date().toLocaleTimeString()}`);
   }, 500);
 }
 
